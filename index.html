@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;顏色控制音樂播放器&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/tracking.js/1.1.3/tracking-min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video, canvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="status" id="info"&gt;請點擊頁面任意處以啟動音樂系統（瀏覽器限制）&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;audio id="myMusic" loop&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;source src="your-music-file.mp3" type="audio/mpeg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>您的瀏覽器不支援音樂播放。</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/audio&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;video id="video" width="640" height="480" preload autoplay loop muted&gt;&lt;/video&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;canvas id="canvas" width="640" height="480"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const music = document.getElementById('myMusic');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const info = document.getElementById('info');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 1. 自定義顏色邏輯 (Register Colors) ---</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 自定義「強烈紅色」</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tracking.ColorTracker.registerColor('myRed', function(r, g, b) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 邏輯：R值很高，且 G 跟 B 明顯較低</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (r &gt; 160 &amp;&amp; g &lt; 80 &amp;&amp; b &lt; 80) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 自定義「明亮黃色」</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tracking.ColorTracker.registerColor('myYellow', function(r, g, b) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 邏輯：R 跟 G 都很高 (紅+綠=黃)，B 較低</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (r &gt; 200 &amp;&amp; g &gt; 180 &amp;&amp; b &lt; 100) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 2. 初始化 Tracker ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tracker = new tracking.ColorTracker(['myRed', 'myYellow']);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById('canvas');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const context = canvas.getContext('2d');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 啟動追蹤</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tracking.track('#video', tracker, { camera: true });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tracker.on('track', function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 每一幀清除畫布，重新畫框</p>
+<p class="p1"><span class="Apple-converted-space">      </span>context.clearRect(0, 0, canvas.width, canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (event.data.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 沒偵測到東西</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>event.data.forEach(function(rect) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 畫出偵測到的框</p>
+<p class="p1"><span class="Apple-converted-space">          </span>context.strokeStyle = rect.color === 'myRed' ? '#FF0000' : '#FFFF00';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>context.lineWidth = 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>context.strokeRect(rect.x, rect.y, rect.width, rect.height);</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// --- 3. 觸發音樂動作 ---</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (rect.color === 'myRed') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>music.pause();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>info.innerText = "🔴 偵測到紅色：音樂暫停";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>info.style.color = "red";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (rect.color === 'myYellow') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>music.play().catch(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>info.innerText = "⚠️ 偵測到黃色，但請先點擊頁面以授權播放！";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!music.paused) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>info.innerText = "🟡 偵測到黃色：音樂播放中";</p>
+<p class="p1"><span class="Apple-converted-space">              </span>info.style.color = "orange";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 點擊頁面以解鎖瀏覽器的自動播放限制</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.body.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>info.innerText = "系統已就緒，請出示紅色或黃色色塊";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
